@@ -1,0 +1,174 @@
+% ---------------------------------------------------------------------------
+% Alternative proof of Theorem 2 (influence functions of the PEHE functional).
+% Drop-in replacement for "Appendix E: Proof of Theorem 2".
+% Requires amsmath and amssymb. Notation follows the paper:
+%   Z = (X, W, Y), theta = {mu_0, mu_1, pi, eta}, T = mu_1 - mu_0,
+%   \varphi_\theta as in Theorem 2, \sigma_\pi^2 = \pi (1 - \pi).
+% Equation labels are local to this file (prefix eq:E).
+% ---------------------------------------------------------------------------
+\section*{Appendix E: Proof of Theorem 2}
+
+Throughout, $L_2^0(P_\theta)$ denotes the mean-zero square-integrable functions of $Z$,
+$\mu_w(x) = \mathbb{E}_\theta[Y \,|\, X = x, W = w]$ by unconfoundedness, $|Y|$ and
+$|\widehat{T}|$ are bounded by $C$, and $\epsilon \leq \pi \leq 1 - \epsilon$ (strong overlap).
+Recall that
+$\varphi_\theta(Z) = \big(\tfrac{W}{\pi(X)} - \tfrac{1 - W}{1 - \pi(X)}\big)\big(Y - \mu_W(X)\big)$,
+so that $\mathbb{E}_\theta[\varphi_\theta \,|\, X, W] = 0$.
+
+\paragraph{Step 1: three kinds of scores.}
+Every $h \in L_2^0(P_\theta)$ splits into three mutually orthogonal pieces,
+\begin{equation}\label{eq:E-split}
+h = h_X + h_W + h_Y, \qquad
+h_X = \mathbb{E}_\theta[h \,|\, X], \quad
+h_W = \mathbb{E}_\theta[h \,|\, X, W] - \mathbb{E}_\theta[h \,|\, X], \quad
+h_Y = h - \mathbb{E}_\theta[h \,|\, X, W],
+\end{equation}
+which perturb, respectively, the feature distribution $\eta$, the propensity $\pi$, and the
+law of $Y$ given $(X, W)$. Because $W$ is binary,
+\begin{equation}\label{eq:E-hW}
+h_W = \big(W - \pi(X)\big)\, a_h(X), \qquad
+a_h(x) = \mathbb{E}_\theta[h \,|\, X = x, W = 1] - \mathbb{E}_\theta[h \,|\, X = x, W = 0].
+\end{equation}
+Hence $L_2^0(P_\theta) = \mathcal{T}_X \oplus \mathcal{T}_W \oplus \mathcal{T}_Y$ with
+$\mathcal{T}_X = \{h : h = h_X\}$, $\mathcal{T}_Y = \{h : \mathbb{E}_\theta[h \,|\, X, W] = 0\}$ and
+$\mathcal{T}_W = \{(W - \pi(X))\, c(X) : c \in L_2(\eta)\}$; the last description uses
+$\mathbb{E}_\theta[(W - \pi)^2 c^2] = \mathbb{E}_\theta[\sigma_\pi^2 c^2]$ and
+$\epsilon(1 - \epsilon) \leq \sigma_\pi^2 \leq 1/4$.
+
+\paragraph{Step 2: where $\dot{\ell}_{c,\theta}$ lives.}
+By definition,
+\begin{equation}\label{eq:E-decomp}
+\dot{\ell}_{c,\theta}
+= \underbrace{\big(\widehat{T} - T\big)^2 - \ell_\theta(\widehat{T})}_{\in\, \mathcal{T}_X}
+\;-\; 2\, \underbrace{\big(\widehat{T} - T\big)\, \varphi_\theta}_{\in\, \mathcal{T}_Y}
+\;+\; \underbrace{c\,\big(W - \pi\big)}_{\in\, \mathcal{T}_W},
+\end{equation}
+where the middle term is in $\mathcal{T}_Y$ because $\mathbb{E}_\theta[\varphi_\theta \,|\, X, W] = 0$.
+So \eqref{eq:E-decomp} is the orthogonal decomposition \eqref{eq:E-split} of
+$\dot{\ell}_{c,\theta}$. In particular $\dot{\ell}_{c,\theta} \in L_2^0(P_\theta)$,
+$\dot{\ell}^{(1)}_\theta = \dot{\ell}_{0,\theta} \in \mathcal{T}_X \oplus \mathcal{T}_Y$, and by Pythagoras
+\begin{equation}\label{eq:E-var}
+\mathrm{Var}_\theta\big[\dot{\ell}_{c,\theta}\big]
+= \underbrace{\mathrm{Var}_\theta\big[(\widehat{T} - T)^2\big]
++ 4\, \mathbb{E}_\theta\Big[(\widehat{T} - T)^2 \Big(\frac{\sigma_1^2}{\pi} + \frac{\sigma_0^2}{1 - \pi}\Big)\Big]}_{=\, \mathrm{Var}_\theta[\dot{\ell}^{(1)}_\theta]}
++ \mathbb{E}_\theta\big[\sigma_\pi^2\, c^2\big],
+\end{equation}
+with $\sigma_w^2(x) = \mathrm{Var}_\theta(Y \,|\, X = x, W = w)$, since
+$\mathbb{E}_\theta[\varphi_\theta^2 \,|\, X] = \sigma_1^2/\pi + \sigma_0^2/(1 - \pi)$.
+This is the variance identity of the Theorem.
+
+\paragraph{Step 3: an exact expansion.}
+Let $m_\theta = (\widehat{T} - T)^2 - 2 (\widehat{T} - T)\, \varphi_\theta
+= \dot{\ell}^{(1)}_\theta + \ell_\theta(\widehat{T})$, and let $\theta'$ be any other distribution of
+$Z$ that is absolutely continuous with respect to $P_\theta$, with $|Y| \leq C$ and
+$0 < \pi' < 1$, and with nuisance parameters $\mu_w', \pi', T'$. Conditioning on $X$,
+\[
+\mathbb{E}_{\theta'}[\varphi_\theta \,|\, X]
+= \frac{\pi'}{\pi}\,(\mu_1' - \mu_1) - \frac{1 - \pi'}{1 - \pi}\,(\mu_0' - \mu_0)
+= (T' - T) - (\pi - \pi')\, g, \qquad
+g = \frac{\mu_1' - \mu_1}{\pi} + \frac{\mu_0' - \mu_0}{1 - \pi},
+\]
+and therefore, using
+$(\widehat{T} - T)^2 - 2(\widehat{T} - T)(T' - T) = (\widehat{T} - T')^2 - (T' - T)^2$,
+\begin{equation}\label{eq:E-exact}
+\ell_{\theta'}(\widehat{T}) = \mathbb{E}_{\theta'}\big[m_\theta(Z)\big]
++ \big\| T' - T \big\|_{\theta'}^2
+- 2\, \big\langle \widehat{T} - T,\, (\pi - \pi')\, g \big\rangle_{\theta'} .
+\end{equation}
+This is the identity (14)--(15) of Appendix D with the roles of the two distributions
+exchanged. It is exact, and its last two terms are products of two nuisance differences.
+
+\paragraph{Step 4: the derivative along a submodel.}
+Let $h$ be bounded with $\mathbb{E}_\theta[h] = 0$, and $dP_t = (1 + t h)\, dP_\theta$ for
+$|t| \leq 1/(2 \|h\|_\infty)$. For bounded $f$,
+$\mathbb{E}_t[f \,|\, X, W] = \mathbb{E}_\theta[f (1 + t h) \,|\, X, W] / \mathbb{E}_\theta[1 + t h \,|\, X, W]$,
+and similarly given $X$ alone, so
+\begin{equation}\label{eq:E-nuis}
+\mu_{w,t} - \mu_w = \frac{t\, \mathbb{E}_\theta[(Y - \mu_w)\, h \,|\, X, W = w]}{1 + t\, \mathbb{E}_\theta[h \,|\, X, W = w]},
+\qquad
+\pi_t - \pi = \frac{t\, \mathbb{E}_\theta[(W - \pi)\, h \,|\, X]}{1 + t\, h_X}
+= \frac{t\, \sigma_\pi^2\, a_h}{1 + t\, h_X},
+\end{equation}
+where the last equality is \eqref{eq:E-hW}. Both differences are bounded by $K |t|$ uniformly
+in $x$, with $K$ depending only on $C$ and $\|h\|_\infty$. Now apply \eqref{eq:E-exact} with
+$\theta' = \theta_t$. Since $\mathbb{E}_\theta[m_\theta] = \ell_\theta(\widehat{T})$ and
+$\mathbb{E}_\theta[h] = 0$, the first term is
+$\mathbb{E}_\theta[m_\theta (1 + t h)] = \ell_\theta(\widehat{T}) + t\, \mathbb{E}_\theta[\dot{\ell}^{(1)}_\theta h]$,
+and by \eqref{eq:E-nuis}, the boundedness of $\widehat{T}$ and strong overlap, the other two
+terms are $O(t^2)$. Hence
+\begin{equation}\label{eq:E-grad}
+\ell_t(\widehat{T}) = \ell_\theta(\widehat{T}) + t\, \mathbb{E}_\theta\big[\dot{\ell}^{(1)}_\theta(Z; \widehat{T})\, h(Z)\big] + O(t^2),
+\qquad \text{i.e.,} \qquad
+\frac{\partial}{\partial t}\, \ell_t(\widehat{T}) \Big|_{t=0}
+= \mathbb{E}_\theta\big[\dot{\ell}^{(1)}_\theta\, h\big].
+\end{equation}
+No differentiation under the integral sign is needed.
+
+\paragraph{Step 5: conclusion.}
+By \eqref{eq:E-grad}, a function $\dot{\ell}\,' \in L_2^0(P_\theta)$ is an influence function if and
+only if $\mathbb{E}_\theta[(\dot{\ell}\,' - \dot{\ell}^{(1)}_\theta)\, h] = 0$ for the score $h$ of every
+submodel contained in $\mathcal{P}$.
+
+\emph{(i) $\pi$ unknown.} Every bounded, sufficiently smooth, mean-zero $h$ is such a score, and
+these are dense in $L_2^0(P_\theta)$. Hence $\dot{\ell}\,' = \dot{\ell}^{(1)}_\theta$: the influence
+function is unique, and since the tangent space is all of $L_2^0(P_\theta)$ it is the efficient
+influence function.
+
+\emph{(ii) $\pi$ known.} By \eqref{eq:E-nuis}, $\pi_t = \pi$ for all $t$ if and only if $a_h = 0$,
+i.e., if and only if $h_W = 0$. The scores are therefore the bounded, sufficiently smooth elements of
+$\mathcal{T}_X \oplus \mathcal{T}_Y$, which are dense in it. So $\dot{\ell}\,'$ is an influence
+function if and only if
+$\dot{\ell}\,' - \dot{\ell}^{(1)}_\theta \perp \mathcal{T}_X \oplus \mathcal{T}_Y$, i.e.,
+$\dot{\ell}\,' - \dot{\ell}^{(1)}_\theta \in \mathcal{T}_W$, i.e.,
+$\dot{\ell}\,' = \dot{\ell}_{c,\theta}$ for some $c \in L_2(\eta)$. By Step 2,
+$\dot{\ell}^{(1)}_\theta$ is the member of this family that lies in the tangent space
+$\mathcal{T}_X \oplus \mathcal{T}_Y$, hence the efficient influence function, and
+\eqref{eq:E-var} gives
+$\mathrm{Var}_\theta[\dot{\ell}_{c,\theta}] = \mathrm{Var}_\theta[\dot{\ell}^{(1)}_\theta]
++ \mathbb{E}_\theta[\sigma_\pi^2 c^2]$. \hfill $\square$
+
+\paragraph{Remark 1 (what the extra term measures).}
+By \eqref{eq:E-hW}, $\mathbb{E}_\theta[c\,(W - \pi)\, h] = \mathbb{E}_\theta[c\, \sigma_\pi^2\, a_h]$, and
+by \eqref{eq:E-nuis} $\sigma_\pi^2 a_h = \partial_t \pi_t |_{t=0}$. The term $c(X)(W - \pi(X))$
+therefore responds only to the movement of the propensity along a submodel. It is invisible
+when $\pi$ is fixed, which is why it may be added in a randomized trial, and it is ruled out
+when $\pi$ is free.
+
+\paragraph{Remark 2 (derivation by point-mass contamination).}
+The form of $\dot{\ell}^{(1)}_\theta$ can be found, and for $X$ with finite support proved, in three
+lines. Let $P_\varepsilon = (1 - \varepsilon) P_\theta + \varepsilon\, \delta_{z_0}$ with
+$z_0 = (x_0, w_0, y_0)$. Then
+$\partial_\varepsilon \eta_\varepsilon(x) = \mathbf{1}\{x = x_0\} - \eta(x)$ and
+$\partial_\varepsilon \mu_{w,\varepsilon}(x) = \mathbf{1}\{x = x_0, w = w_0\}\,
+(y_0 - \mu_w(x_0)) / \{\eta(x_0)\, P_\theta(W = w_0 \,|\, X = x_0)\}$ at $\varepsilon = 0$, so
+$\partial_\varepsilon T_\varepsilon(x) = \mathbf{1}\{x = x_0\}\, \varphi_\theta(z_0) / \eta(x_0)$, and
+differentiating $\ell_\varepsilon(\widehat{T}) = \sum_x (\widehat{T} - T_\varepsilon)^2(x)\, \eta_\varepsilon(x)$,
+\[
+\frac{\partial}{\partial \varepsilon}\, \ell_\varepsilon(\widehat{T}) \Big|_{\varepsilon = 0}
+= \big(\widehat{T} - T\big)^2(x_0) - \ell_\theta(\widehat{T})
+- 2\, \big(\widehat{T} - T\big)(x_0)\, \varphi_\theta(z_0)
+= \dot{\ell}^{(1)}_\theta(z_0; \widehat{T}).
+\]
+With finite support, $\ell_\theta(\widehat{T})$ is a smooth function of finitely many cell
+probabilities. When $\mathbb{E}_\theta[h] = 0$, the direction $h\, dP_\theta$ equals
+$\sum_z h(z)\, p_\theta(z)\, (\delta_z - P_\theta)$, so linearity of the derivative gives
+\eqref{eq:E-grad}. For general $X$ the same calculation is a heuristic, and Step 4 is the
+proof.
+
+\paragraph{Remark 3 (building blocks and the pseudo-outcome form).}
+Let $\psi_\theta(Z) = T(X) + \varphi_\theta(Z)$ be the doubly robust pseudo-outcome, for which
+$\mathbb{E}_\theta[\psi_\theta \,|\, X] = T(X)$. Writing
+$\ell_\theta(\widehat{T}) = \mathbb{E}_\theta[\widehat{T}^2] - 2\, \mathbb{E}_\theta[\widehat{T}\, T]
++ \mathbb{E}_\theta[T^2]$, the three terms are the mean of a known function, a weighted average
+treatment effect, and a quadratic functional, with influence functions
+$\widehat{T}^2 - \mathbb{E}_\theta[\widehat{T}^2]$,
+$\widehat{T}\, \psi_\theta - \mathbb{E}_\theta[\widehat{T}\, T]$ and
+$2\, T\, \psi_\theta - T^2 - \mathbb{E}_\theta[T^2]$. Combining them gives
+\[
+\dot{\ell}^{(1)}_\theta(Z; \widehat{T})
+= \big(\widehat{T}(X) - \psi_\theta(Z)\big)^2 - \big(\psi_\theta(Z) - T(X)\big)^2 - \ell_\theta(\widehat{T}),
+\]
+which is the expression in Theorem 2: with $u = \widehat{T} - T$ and $v = \varphi_\theta$,
+$(u - v)^2 - v^2 = u^2 - 2uv$. The first-order estimator is thus the doubly robust loss
+$U_n[(\widehat{T} - \psi_{\tilde{\theta}})^2]$ minus the term
+$U_n[(\psi_{\tilde{\theta}} - \tilde{T})^2]$, which does not depend on the model being validated.

@@ -1,0 +1,265 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Influence functions of the PEHE of a treatment-effect model: pathwise derivative, characterization with unknown and known propensity score, and an exact von Mises expansion"
+  description: >-
+    Lean 4 formalization of Theorem 2, and of the non-asymptotic part of the proof of
+    Theorem 1, of the December 2026 revision of Alaa and van der Schaar, "Validating Causal
+    Inference Models via Influence Functions" (ICML 2019). Setting: an observation is
+    Z = (X, W, Y) with features X in an arbitrary measurable space, a binary treatment W and a
+    real outcome Y, and the data distribution is a probability measure Q on such triples. Its
+    nuisance functions are defined from Q by conditional expectations given X: the propensity
+    score pi = E[W | X], the outcome regressions mu_w = E[1{W = w} Y | X] / E[1{W = w} | X],
+    and T = mu_1 - mu_0. The PEHE of a fixed measurable bounded model That is
+    l(Q) = E[(That(X) - T(X))^2], a functional of the observed-data law; the causal reading of
+    T under unconfoundedness is not formalized. Assumptions of the influence-function
+    statements: |Y| <= C almost surely, strong overlap eps <= pi(X) <= 1 - eps almost surely
+    with eps > 0, and That measurable and bounded. A score is a bounded measurable function h
+    with E[h] = 0, and its submodel is dP_t = (1 + t h) dQ. With
+    phi = W (Y - mu_1) / pi - (1 - W) (Y - mu_0) / (1 - pi) and
+    IF1 = (That - T)^2 - 2 (That - T) phi - l(Q), the following are proved. (a) Pathwise
+    derivative: along every such submodel the PEHE is differentiable at t = 0 with derivative
+    E[IF1 h]. (b) Unknown propensity score: a square-integrable mean-zero function D satisfies
+    the derivative identity along every submodel if and only if D = IF1 almost surely. (c)
+    Known propensity score: the submodel of a score h leaves the propensity score unchanged
+    for all small t if and only if E[(W - pi) h | X] = 0, and D satisfies the derivative
+    identity along all such submodels if and only if D = IF1 + c(X) (W - pi) almost surely for
+    a measurable c with E[c(X)^2] finite. (d) Each member of this family is square integrable
+    with mean zero, Var[IF1 + c (W - pi)] = Var[IF1] + E[pi (1 - pi) c^2], so IF1 has the
+    smallest variance in the family, attained only when c(X) = 0 almost surely. (e) Exact
+    expansion: for any measurable plug-in nuisance functions of X with regressions bounded by C
+    and propensity in [delta, 1 - delta], the PEHE equals the expectation under Q of the
+    plug-in corrected integrand plus a remainder
+    E[(T - Tplug)^2] - 2 E[(That - Tplug) (piplug - pi) g]; and if |That| <= C and
+    delta = eps the absolute value of the remainder is at most (N_1 + N_0)^2 +
+    (6 C / eps) N_pi (N_1 + N_0), with N_w and N_pi the L2(Q) errors of the plug-in
+    regressions and propensity. Also proved: the regression used here equals E[Y | X, W = w]
+    where the arm has positive probability, and a law satisfying the assumptions exists on
+    every nonempty feature space. Not formalized: the asymptotic statements of Theorem 1
+    (rates, consistency, asymptotic normality, the efficiency bound for regular estimators),
+    the sample estimator, higher-order influence functions, and the experiments. The word
+    efficient is used in the paper in the semiparametric sense; the formal content here is
+    uniqueness in (b) and minimal variance among all influence functions in (c) and (d). The
+    statement of Theorem 2 formalized is that of the revision, which differs from the
+    expression printed in the published version. Lean statements and proofs were written by
+    an AI agent and machine-checked; see automation and review. Licence: Apache-2.0.
+  authors:
+    - "Ahmed Alaa"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ahmed Alaa"
+
+classification:
+  arxiv: ["stat.ML", "math.ST", "cs.LG"]
+  msc2020: ["62G05", "62G20", "62D20", "62H12", "68V20"]
+
+sources:
+  - title: "Validating Causal Inference Models via Influence Functions"
+    authors: ["Ahmed M. Alaa", "Mihaela van der Schaar"]
+    id: "PMLR 97:191-201"
+    type: "paper"
+    location: "https://proceedings.mlr.press/v97/alaa19a.html"
+    relationship: "adapts"
+    note: >-
+      Published in the Proceedings of the 36th International Conference on Machine Learning,
+      2019. The formalization targets Theorem 2, Section 4 and Appendices D and E in the form
+      of the authors' revised manuscript of December 2026, supplied by the first author; that
+      revision may not yet be posted, and the published version at the location above states
+      Theorem 2 with a different expression for the influence function. The statements
+      formalized are reproduced in README.md. The proof of Theorem 2 in Appendix E of the
+      revision was drafted by Claude Fable 5.2 (Anthropic) at the first author's request, from
+      a note the author supplied, and edited by the author; docs/appendix_proof_thm2.tex is
+      the draft. How the rest of the revision was produced is not known to the agent that
+      wrote this file.
+    license: "unknown"
+    author_endorsement: "participated"
+  - title: "Higher order influence functions and minimax estimation of nonlinear functionals"
+    authors: ["James Robins", "Lingling Li", "Eric Tchetgen Tchetgen", "Aad van der Vaart"]
+    id: "arXiv:0805.3040"
+    type: "paper"
+    location: "https://arxiv.org/abs/0805.3040"
+    relationship: "background"
+    note: >-
+      Background for first-order influence functions of functionals of this type, including
+      the case of a known randomization probability. Nothing from this source is formalized.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Theorem 2 of the cited revision: mean zero and square integrability of the family, the
+    derivative identity along submodels (equations (12) and (34)), the characterization of
+    all influence functions when the propensity score is unknown and when it is known, the
+    variance identity and minimal variance of the member with c = 0. Equation (33) in the form
+    of a criterion for a submodel to leave the propensity score unchanged. From the proof of
+    Theorem 1: the exact expansion (14)-(15) and the remainder bound (18). Supporting
+    statements: the regression identity and the existence of a law satisfying the
+    assumptions. Not formalized: the estimator of equations (9) and (13) on a sample; the
+    rates (19)-(21); consistency, asymptotic normality and the efficiency statement of
+    Theorem 1, including the convolution theorem and the positivity of the asymptotic
+    variance; the explicit formula for Var[IF1] in equation (31); the tangent-space
+    decomposition (28)-(30) as a statement about subspaces; Remark 2 on the Gateaux
+    derivative towards a point mass; higher-order influence functions; the causal
+    identification of T; all experiments.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - "PEHE.theorem2_knownPropensity"
+    - "PEHE.theorem2_unknownPropensity"
+    - "PEHE.theorem2_gradient"
+    - "PEHE.theorem2_variance"
+    - "PEHE.vonMises_expansion"
+    - "PEHE.vonMises_remainder_bound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Fable 5.2 (claude-fable-5-2), Anthropic"]
+      framework: "Claude (Anthropic) agentic session with a Linux shell"
+      tool_setup: >-
+        From the manuscript's PDF and the PalomarTemplate, the agent chose the formal
+        statements, wrote all definitions and proofs, and iterated against the Lean compiler
+        with Mathlib tactics. Before formalizing, it had checked the derivative identity, the
+        exact expansion, the variance identity and the known-propensity family numerically on
+        random finite-support laws. It ran lake build, an axiom audit and lake comparator
+        locally.
+      cost:
+        wall_time: "One session on 17 and 18 December 2026; elapsed time not tracked precisely."
+        spend_usd: "not tracked"
+        hardware: "Hosted two-core Linux container"
+      prompting_notes: >-
+        The maintainer asked for a Lean formalization of the results of the attached
+        manuscript, in the manner of an earlier submission, for submission to Palomar. The
+        agent chose the scope (Theorem 2 in full and the non-asymptotic part of the proof of
+        Theorem 1) and told the maintainer before starting.
+  spend_usd: "not tracked"
+  notes: >-
+    AI-written statements and proofs, checked mechanically. The choice of formal statements,
+    including the definition of the PEHE as a functional of the observed-data law through
+    conditional expectations given the feature, the class of submodels, and the adaptations
+    listed under fidelity, was made by the agent.
+
+fidelity:
+  divergences: >-
+    (1) Nuisance functions. The paper writes mu_w(x) = E[Y | X = x, W = w] and
+    pi(x) = P(W = 1 | X = x). Here they are functions on the observation space that are
+    measurable with respect to the sigma-algebra of the feature: pi is Mathlib's conditional
+    expectation of the indicator of W = 1 given X, and mu_w is the ratio
+    E[1{W = w} Y | X] / E[1{W = w} | X], with Lean's convention that division by zero is zero.
+    reg_eq_conditionalMean proves that this ratio equals any measurable version of
+    E[Y | X, W = w] where the arm has positive conditional probability. The denominator of the
+    control arm is E[1 - W | X], which equals 1 - pi almost surely. Conditional expectations
+    are determined up to null sets; every statement is an integral or an almost-sure identity
+    and does not depend on the version. (2) The PEHE is defined for the observed-data law.
+    Potential outcomes and unconfoundedness do not appear; under unconfoundedness T is the
+    conditional average treatment effect, and that step is not formalized. (3) The feature
+    space is an arbitrary measurable space, not [0, 1]^d, and no smoothness is assumed.
+    (4) Submodels. A score is a measurable function bounded everywhere with mean zero, and the
+    submodel is the measure with density max(1 + t h, 0) with respect to Q; for a score
+    bounded by M the truncation is inactive when |t| M < 1. The nonparametric model admits all
+    such submodels. The paper requires the submodel to be contained in the model; that the
+    tilted laws keep a bounded outcome and, for small t, strong overlap with a smaller
+    constant is true but is not a formal statement here. In the model with known propensity
+    score a submodel is admitted when, for all t in a neighbourhood of 0, its propensity score
+    equals that of Q almost surely. (5) An influence function is a function in L2(Q) with mean
+    zero that satisfies the derivative identity for every admitted score. Uniqueness and the
+    description of the family are up to almost-sure equality. (6) Efficiency. The paper calls
+    IF1 the efficient influence function. What is proved is that it is the only influence
+    function when the propensity score is unknown, and that when it is known the influence
+    functions are exactly the family and IF1 is its unique member of smallest variance. The
+    link between the efficient influence function and the asymptotic variance of regular
+    estimators is not formalized. (7) The family is indexed by measurable c with
+    E[c(X)^2] finite under Q, which is membership of c in L2 of the feature marginal.
+    (8) Expansion. Equations (14)-(15) are stated for plug-in functions of the feature that
+    are measurable, with regressions bounded by C everywhere and propensity in
+    [delta, 1 - delta] everywhere; the plug-in feature marginal plays no role, as in equation
+    (13). The first term of the Lean statement is the expectation of
+    (That - Tplug)^2 - 2 (That - Tplug) phi_plug, which is l(plug) + E[IF1_plug] of equation
+    (14). No overlap is assumed for Q in the expansion. In the remainder bound, norms are
+    written as square roots of integrals under Q. (9) theorem2_efficient_unique,
+    regularLaw_exists and reg_eq_conditionalMean are not statements of the paper.
+    (10) Mathlib's integrals, conditional expectations and division are total functions with
+    conventional values (zero for a non-integrable integrand and for division by zero). Under
+    the hypotheses of each statement the integrands are integrable and the denominators are
+    positive almost surely, except that vonMises_expansion and vonMises_remainder_bound assume
+    no overlap for Q: there mu_w is zero by convention on the null-probability part of an arm,
+    and the identities hold with that value.
+
+review:
+  status: "unchecked"
+  reviewers: ["none"]
+  notes: >-
+    No human review of the Lean statements or proofs had been carried out when this snapshot
+    was prepared; the maintainer should read Challenge.lean against the manuscript and update
+    this field. Machine checks of this snapshot on 18 December 2026 with Lean v4.35.0-rc2 and
+    the pinned Mathlib revision are recorded in SCOPE-AUDIT.md. The numerical checks made
+    before formalization are sanity checks, not proofs, and are also recorded there. The
+    documentation build and GitHub CI were not run by the agent.
+
+alignment:
+  namespace: "PEHE"
+  statements:
+    - source: "Assumptions of Theorem 2 (non-vacuity)"
+      lean: "PEHE.regularLaw_exists"
+      module: "Solution"
+      status: "other"
+      note: "On every nonempty feature space there is a probability law with |Y| <= 1 almost surely and propensity score in [1/4, 3/4] almost surely. Not a statement of the paper."
+    - source: "Appendix D, definition of mu_w"
+      lean: "PEHE.reg_eq_conditionalMean"
+      module: "Solution"
+      status: "other"
+      note: "If E[Y | X, W] = mu_W(X) for measurable mu_0, mu_1, then the regression used in the formalization equals mu_w(X) almost surely where arm w has positive conditional probability. Not a statement of the paper."
+    - source: "Appendix D, equations (14)-(15)"
+      lean: "PEHE.vonMises_expansion"
+      module: "Solution"
+      status: "adapted"
+      note: "Exact first-order expansion of the PEHE around measurable bounded plug-in nuisance functions of the feature with propensity in [delta, 1 - delta], for a probability law with almost surely bounded outcome and a measurable bounded model."
+    - source: "Appendix D, inequality (18)"
+      lean: "PEHE.vonMises_remainder_bound"
+      module: "Solution"
+      status: "adapted"
+      note: "Bound on the remainder of the expansion by products of L2 errors of the plug-in nuisance functions, when |Y|, |That| and the plug-in regressions are bounded by C and the plug-in propensity is in [eps, 1 - eps]."
+    - source: "Theorem 2 and Appendix E, Step 2 (membership in L2 with mean zero)"
+      lean: "PEHE.theorem2_meanZero"
+      module: "Solution"
+      status: "adapted"
+      note: "Under the assumptions, every member of the family IF1 + c(X) (W - pi) with measurable c and E[c(X)^2] finite is square integrable with mean zero."
+    - source: "Section 4, Appendix D equation (12), Appendix E equation (34)"
+      lean: "PEHE.theorem2_gradient"
+      module: "Solution"
+      status: "adapted"
+      note: "Under the assumptions, for every bounded measurable mean-zero score h the map t -> PEHE of the law with density 1 + t h is differentiable at 0 with derivative E[IF1 h]."
+    - source: "Appendix E, equation (33) and Remark 1"
+      lean: "PEHE.preservesPropensity_iff"
+      module: "Solution"
+      status: "adapted"
+      note: "For a score h, the propensity score of the submodel equals that of Q almost surely for all t near 0 if and only if E[(W - pi) h | X] = 0 almost surely."
+    - source: "Theorem 2, unknown propensity score"
+      lean: "PEHE.theorem2_unknownPropensity"
+      module: "Solution"
+      status: "adapted"
+      note: "Under the assumptions, D is an influence function of the PEHE in the nonparametric model if and only if D = IF1 almost surely."
+    - source: "Theorem 2, known propensity score"
+      lean: "PEHE.theorem2_knownPropensity"
+      module: "Solution"
+      status: "adapted"
+      note: "Under the assumptions, D is an influence function of the PEHE in the model with known propensity score if and only if D = IF1 + c(X) (W - pi) almost surely for some measurable c with E[c(X)^2] finite."
+    - source: "Theorem 2, variance identity"
+      lean: "PEHE.theorem2_variance"
+      module: "Solution"
+      status: "adapted"
+      note: "Under the assumptions, Var[IF1 + c(X) (W - pi)] = Var[IF1] + E[pi (1 - pi) c(X)^2]."
+    - source: "Theorem 2, efficiency within the family"
+      lean: "PEHE.theorem2_efficient"
+      module: "Solution"
+      status: "adapted"
+      note: "Under the assumptions, Var[IF1] <= Var[IF1 + c(X) (W - pi)]. The semiparametric efficiency bound for regular estimators is not formalized."
+    - source: "Theorem 2, efficiency within the family (uniqueness)"
+      lean: "PEHE.theorem2_efficient_unique"
+      module: "Solution"
+      status: "other"
+      note: "Under the assumptions, equality of the two variances holds if and only if c(X) = 0 almost surely. The paper states the inequality only."
+
+acknowledgements: "Lean, Mathlib, PalomarTemplate, and Anthropic's Claude."

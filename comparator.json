@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PEHE.regularLaw_exists",
+    "PEHE.reg_eq_conditionalMean",
+    "PEHE.vonMises_expansion",
+    "PEHE.vonMises_remainder_bound",
+    "PEHE.theorem2_meanZero",
+    "PEHE.theorem2_gradient",
+    "PEHE.preservesPropensity_iff",
+    "PEHE.theorem2_unknownPropensity",
+    "PEHE.theorem2_knownPropensity",
+    "PEHE.theorem2_variance",
+    "PEHE.theorem2_efficient",
+    "PEHE.theorem2_efficient_unique"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
