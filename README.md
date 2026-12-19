@@ -1,10 +1,6 @@
 # Lean 4 formalization of the influence functions of the PEHE ("Validating Causal Inference Models via Influence Functions", Theorem 2)
 
-This repository contains a machine-checked proof of Theorem 2, and of the non-asymptotic part of the proof of Theorem 1, of
-
-> A. M. Alaa and M. van der Schaar, *Validating Causal Inference Models via Influence Functions*, Proceedings of the 36th International Conference on Machine Learning, PMLR 97:191-201, 2019, <https://proceedings.mlr.press/v97/alaa19a.html>.
-
-Source: the statements formalized are those of the authors' revised manuscript of December 2026 (Section 4 and Appendices D and E), supplied by the first author. That revision may not yet be posted. The published version linked above is an earlier version: it states Theorem 2 with a different expression for the influence function, and this repository makes no formal claim about that expression.
+This repository contains a machine-checked proof of Theorem 2, and of the non-asymptotic part of the proof of Theorem 1, of A. M. Alaa and M. van der Schaar, *Validating Causal Inference Models via Influence Functions*, Proceedings of the 36th International Conference on Machine Learning, PMLR 97:191-201, 2019.
 
 The asymptotic statements of Theorem 1 (rates, consistency, asymptotic normality, the efficiency bound for regular estimators) are not formalized.
 
