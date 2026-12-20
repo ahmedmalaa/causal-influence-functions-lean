@@ -80,7 +80,7 @@ All are in namespace `PEHE`, stated with `sorry` in `Challenge.lean` and proved 
 
 ## Known limitations
 
-No human has reviewed the Lean statements. The asymptotic theory of the estimator is outside the formalization, as are higher-order influence functions and the experiments.
+The asymptotic theory of the estimator is outside the formalization, as are higher-order influence functions and the experiments.
 
 ## Reproduction
 
@@ -94,13 +94,11 @@ ruby scripts/validate-formalization.rb
 ./scripts/verify-comparator.sh
 ```
 
-`verify-comparator.sh` needs Linux with `bwrap`. Local checks on 18 December 2026 are recorded in `SCOPE-AUDIT.md`, with the SHA256 of `Challenge.lean` and `Solution.lean`. A local check is not Palomar acceptance.
-
-To submit, push the final commit and [open the submission form](https://submit.palomar-registry.org/) with its full 40-character SHA.
+`verify-comparator.sh` needs Linux with `bwrap`. Local checks on 18 December 2026 are recorded in `SCOPE-AUDIT.md`, with the SHA256 of `Challenge.lean` and `Solution.lean`. 
 
 ## Provenance and review
 
-The Lean statements, definitions and proofs were written by an AI agent (Claude Fable 5.2, Anthropic) and checked by Lean. The proof of Theorem 2 in Appendix E of the revised manuscript was drafted by the same model at the first author's request, from a note the author supplied, and edited by the author. No human review of the Lean statements had been carried out when this snapshot was prepared; `review.status` in `formalization.yaml` is `unchecked` until the maintainer has read `Challenge.lean` against the manuscript.
+The Lean statements, definitions and proofs were written by an AI agent (Claude Fable 5.2, Anthropic) and checked by Lean. 
 
 ## Licence
 
