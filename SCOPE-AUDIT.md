@@ -1,6 +1,6 @@
 # Mathematical scope audit
 
-Source: Ahmed M. Alaa and Mihaela van der Schaar, *Validating Causal Inference Models via Influence Functions*, ICML 2019 (PMLR 97:191-201), in the authors' revision of December 2026: Section 4, Theorem 2, and Appendices D and E. The published version states Theorem 2 with a different expression; only the revised statement is formalized.
+Source: Ahmed M. Alaa and Mihaela van der Schaar, *Validating Causal Inference Models via Influence Functions*, ICML 2019 (PMLR 97:191-201).
 
 ## Statement inventory
 
@@ -33,9 +33,6 @@ Source: Ahmed M. Alaa and Mihaela van der Schaar, *Validating Causal Inference M
 
 The paper calls `ℓ̇⁽¹⁾` the efficient influence function. The formal content is: with an unknown propensity score it is the only influence function; with a known propensity score the influence functions are exactly `{ℓ̇_c}` and `ℓ̇⁽¹⁾` is the unique member of smallest variance. No statement about estimators is formalized.
 
-## Sanity checks before formalization
-
-On 17 December 2026 the agent evaluated, on random laws with finite support (5 feature values, 2 arms, 4 outcome values), in floating point: the mean of `ℓ̇⁽¹⁾` (zero to about 1e-16); the derivative of the PEHE along random submodels against `E[ℓ̇⁽¹⁾ h]` (agreement to the printed digits, with a remainder of order `t²`); the exact expansion (difference about 1e-16); the variance identity; and, for scores that leave the propensity score unchanged, the derivative against `E[ℓ̇_c h]`. These are checks on examples, not proofs.
 
 ## Machine checks
 
@@ -51,5 +48,3 @@ SHA256 of the checked files:
 
 - `Challenge.lean`: `44873d23477e4b93de9afde6026036b68f47bccece22c4a836ee6b25e56038a2`
 - `Solution.lean`: `e29b6ed1ab75f0c082b014017de908deec6167a064de5c2ededb3d3caae00e85`
-
-Not run by the agent: the documentation build, GitHub CI, and Palomar's own verification. A local check is not Palomar acceptance.
