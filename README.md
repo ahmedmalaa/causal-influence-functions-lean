@@ -4,6 +4,10 @@ This repository contains a machine-checked proof of Theorem 2, and of the non-as
 
 The asymptotic statements of Theorem 1 (rates, consistency, asymptotic normality, the efficiency bound for regular estimators) are not formalized.
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-11-20-000003.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-20-000003)
+
+[![Palomar](https://img.shields.io/badge/Palomar-Lean%20Verified-brightgreen)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000028&version=1)
+
 ## Setting
 
 An observation is `Z = (X, W, Y)`: features `X` in an arbitrary measurable space, a binary treatment `W`, a real outcome `Y`. The data distribution `P_θ` is a probability measure `Q` on such triples. From `Q`:
