@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Influence functions of the PEHE of a treatment effect model: pathwise derivative, characterization with unknown and known propensity score, and an exact von Mises expansion"
+  name: "Influence functions of the PEHE of a causal effect model with unknown and known propensity score"
   description: >-
     Lean 4 formalization of Theorem 2, and of the non-asymptotic part of the proof of
     Theorem 1, of the December 2026 revision of Alaa and van der Schaar, "Validating Causal
