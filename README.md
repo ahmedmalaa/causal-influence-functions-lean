@@ -4,9 +4,9 @@ This repository contains a machine-checked proof of Theorem 2, and of the non-as
 
 The asymptotic statements of Theorem 1 (rates, consistency, asymptotic normality, the efficiency bound for regular estimators) are not formalized.
 
-[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-11-20-000003.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000115&version=1)
+[![Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000113&version=1)
 
-[![Palomar](https://img.shields.io/badge/Palomar-Lean%20Verified-brightgreen)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000115&version=1)
+[![Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000113&version=1)
 
 ## Setting
 
